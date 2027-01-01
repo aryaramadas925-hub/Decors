@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-alabaster: #F8F6F1;
+  --color-surface: #FFFFFF;
+  --color-stone-tint: #EFECE4;
+  --color-hairline: #E6E1D6;
+  --color-charcoal: #1F1E1C;
+  --color-taupe: #6E6A63;
+  --color-sage: #4A5D4E;
+  --color-sage-dark: #3B4B3E;
+  --color-brass: #B08968;
+  --color-brass-dark: #947052;
+
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #F8F6F1;
+    color: #1F1E1C;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F8F6F1;
+    color: #1F1E1C;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: #4A5D4E;
+    color: #F8F6F1;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #4A5D4E;
+  }
+}
+
+/* Smooth compositor-only drawer and modal transitions */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-up {
+  animation: slideUpFade 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-slide-in-right,
+  .animate-slide-up {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

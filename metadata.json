@@ -1,0 +1,6 @@
+{
+  "name": "Nestora",
+  "description": "Modern home decor crafted for calm living and focused workspaces.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
